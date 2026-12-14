@@ -72,3 +72,7 @@ call warms each model first. Raw rows are in [`results/`](results).
 | `demo.py` | The agent, its tools, the tasks, and the table. |
 | `setup.sh` | Pulls the local model and registers OCI with Lemonade. |
 | `results/` | Rows from the runs above. |
+
+## Licence
+
+Apache-2.0. See [LICENSE](LICENSE).
