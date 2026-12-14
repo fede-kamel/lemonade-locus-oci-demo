@@ -1,0 +1,56 @@
+[
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "one tool",
+    "seconds": 3.1,
+    "tools": 1,
+    "correct": true,
+    "answer": "300"
+  },
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "two tools",
+    "seconds": 3.32,
+    "tools": 2,
+    "correct": true,
+    "answer": "To find the total value of the lemons in stock, I need to multiply the number of units by the price per unit. - Number of lemons: 120 units - Price per lemon: $"
+  },
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "plan",
+    "seconds": 6.7,
+    "tools": 2,
+    "correct": true,
+    "answer": "20 full jugs can be made, and lemons run out first."
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "one tool",
+    "seconds": 1.82,
+    "tools": 1,
+    "correct": true,
+    "answer": "There are 300 cups in stock."
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "two tools",
+    "seconds": 2.4,
+    "tools": 2,
+    "correct": true,
+    "answer": "The total value of the lemons in stock is 120 units * $0.40 = $48.00."
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "plan",
+    "seconds": 3.46,
+    "tools": 2,
+    "correct": true,
+    "answer": "There are 120 lemons and 14 sugar_kg in stock. To make one jug of lemonade, 6 lemons and 0.5 sugar_kg are needed. Number of jugs possible from lemons = 120 / 6 "
+  }
+]

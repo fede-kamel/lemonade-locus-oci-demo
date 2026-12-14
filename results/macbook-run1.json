@@ -1,0 +1,56 @@
+[
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "one tool",
+    "seconds": 7.97,
+    "tools": 1,
+    "correct": true,
+    "answer": "300"
+  },
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "two tools",
+    "seconds": 2.63,
+    "tools": 2,
+    "correct": true,
+    "answer": "48.0"
+  },
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "plan",
+    "seconds": 4.25,
+    "tools": 2,
+    "correct": true,
+    "answer": "20"
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "one tool",
+    "seconds": 2.07,
+    "tools": 1,
+    "correct": true,
+    "answer": "There are 300 cups in stock."
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "two tools",
+    "seconds": 3.53,
+    "tools": 2,
+    "correct": true,
+    "answer": "The total value of the lemons in stock is 120 units * $0.40 = 48 dollars."
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "plan",
+    "seconds": 3.35,
+    "tools": 2,
+    "correct": true,
+    "answer": "From the stock, there are 120 lemons and 14 sugar_kg available. - Each jug requires 6 lemons, so the number of jugs that can be made from lemons is 120 / 6 = 20"
+  }
+]
