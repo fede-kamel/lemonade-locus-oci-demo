@@ -105,6 +105,42 @@ the local model answered `one tool` in the `private` run without calling the too
 and got it wrong. Every other row was correct. The two runs from 14 December,
 before the router was added, are in `macbook-run1.json` and `macbook-run2.json`.
 
+## When Oracle Cloud cannot be reached
+
+The router picks a model for a request and does not move the request to another
+model when that one fails. A request it sends to OCI while OCI cannot be reached
+comes back from Lemonade as HTTP 500, and the agent run fails once Locus has used
+its retries. Locus can put the local model behind the router as a second choice:
+
+```python
+from locus.agent import Agent
+from locus.models import get_model
+from locus.models.fallback import FallbackChain
+
+from demo import stock_level, unit_price
+
+LEMONADE = {"base_url": "http://localhost:13305/api/v1", "api_key": "lemonade"}
+
+model = FallbackChain(
+    [
+        get_model("openai-compatible:user.Stand-Router", **LEMONADE),
+        get_model("openai-compatible:Qwen3.5-2B-GGUF", **LEMONADE),
+    ],
+    names=["router", "local"],
+)
+agent = Agent(model=model, tools=[stock_level, unit_price])
+```
+
+Measured on 18 December 2026 with the `plan` task, against a router collection whose
+cloud candidate pointed at a host name that does not resolve:
+
+| Agent model | Result | Seconds |
+|---|---|---|
+| router collection | failed after six retries with HTTP 500 | 43.6 |
+| router collection, then the local model | correct, both requests served locally | 6.8 |
+
+`demo.py` does not use the fallback, so a cloud failure stays visible in its table.
+
 ## What these numbers are not
 
 - Not a benchmark. Three tasks and two runs show that the path works, not how fast it is.
