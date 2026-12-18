@@ -1,0 +1,147 @@
+[
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "one tool",
+    "seconds": 2.72,
+    "tools": 1,
+    "correct": true,
+    "answer": "300",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  },
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "two tools",
+    "seconds": 3.15,
+    "tools": 2,
+    "correct": true,
+    "answer": "48.00",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 3
+    }
+  },
+  {
+    "where": "local",
+    "model": "Qwen3.5-2B-GGUF",
+    "task": "plan",
+    "seconds": 3.98,
+    "tools": 2,
+    "correct": true,
+    "answer": "20",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "one tool",
+    "seconds": 1.61,
+    "tools": 1,
+    "correct": true,
+    "answer": "There are 300 cups in stock.",
+    "served_by": {
+      "oci.openai.gpt-4.1-mini": 2
+    }
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "two tools",
+    "seconds": 2.33,
+    "tools": 2,
+    "correct": true,
+    "answer": "The total value of the lemons in stock is 120 units * $0.40 = 48 dollars.",
+    "served_by": {
+      "oci.openai.gpt-4.1-mini": 2
+    }
+  },
+  {
+    "where": "cloud",
+    "model": "oci.openai.gpt-4.1-mini",
+    "task": "plan",
+    "seconds": 3.2,
+    "tools": 2,
+    "correct": true,
+    "answer": "From the stock, there are 120 lemons and 14 sugar_kg available. Each jug requires 6 lemons and 0.5 sugar_kg. Number of jugs possible from lemons = 120 / 6 = 20 ",
+    "served_by": {
+      "oci.openai.gpt-4.1-mini": 2
+    }
+  },
+  {
+    "where": "router",
+    "model": "user.Stand-Router",
+    "task": "one tool",
+    "seconds": 1.72,
+    "tools": 1,
+    "correct": true,
+    "answer": "300",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  },
+  {
+    "where": "router",
+    "model": "user.Stand-Router",
+    "task": "two tools",
+    "seconds": 2.76,
+    "tools": 2,
+    "correct": true,
+    "answer": "48",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  },
+  {
+    "where": "router",
+    "model": "user.Stand-Router",
+    "task": "plan",
+    "seconds": 3.6,
+    "tools": 2,
+    "correct": true,
+    "answer": "From the stock, there are 120 lemons and 14 sugar_kg available. To make one jug of lemonade, you need: - 6 lemons - 0.5 sugar_kg Number of jugs possible from le",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 1,
+      "oci.openai.gpt-4.1-mini": 1
+    }
+  },
+  {
+    "where": "private",
+    "model": "user.Stand-Router",
+    "task": "one tool",
+    "seconds": 1.59,
+    "tools": 1,
+    "correct": true,
+    "answer": "300",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  },
+  {
+    "where": "private",
+    "model": "user.Stand-Router",
+    "task": "two tools",
+    "seconds": 1.82,
+    "tools": 2,
+    "correct": true,
+    "answer": "48",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  },
+  {
+    "where": "private",
+    "model": "user.Stand-Router",
+    "task": "plan",
+    "seconds": 3.51,
+    "tools": 2,
+    "correct": true,
+    "answer": "20 jugs",
+    "served_by": {
+      "Qwen3.5-2B-GGUF": 2
+    }
+  }
+]

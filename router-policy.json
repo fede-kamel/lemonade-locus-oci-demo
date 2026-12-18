@@ -1,0 +1,22 @@
+{
+  "version": "1",
+  "model_name": "user.Stand-Router",
+  "recipe": "collection.router",
+  "components": ["Qwen3.5-2B-GGUF", "oci.openai.gpt-4.1-mini"],
+  "routing": {
+    "candidates": ["Qwen3.5-2B-GGUF", "oci.openai.gpt-4.1-mini"],
+    "default_model": "Qwen3.5-2B-GGUF",
+    "rules": [
+      {
+        "id": "private-stays-local",
+        "match": { "metadata": { "key": "consent", "equals": "denied" } },
+        "route_to": "Qwen3.5-2B-GGUF"
+      },
+      {
+        "id": "long-conversation-to-cloud",
+        "match": { "min_total_chars": 240 },
+        "route_to": "oci.openai.gpt-4.1-mini"
+      }
+    ]
+  }
+}
